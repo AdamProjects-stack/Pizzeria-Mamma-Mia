@@ -10,7 +10,11 @@ const CardPizza = ({ name, price, ingredients, img }) => {
                 <hr />
 
                 <p className="text-center text-muted mb-1">Ingredientes:</p>
-                <p className="text-center">🍕 {ingredients.join(', ')}</p>
+                <ul className="list-unstyled text-center">
+                    {ingredients.map((ingredient) => (
+                        <li key={ingredient}>🍕 {ingredient}</li>
+                    ))}
+                </ul>
                 <hr />
 
                 <h4 className="text-center mb-3">Precio: ${formatNumber(price)}</h4>

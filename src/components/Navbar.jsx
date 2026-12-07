@@ -1,6 +1,6 @@
 import { formatNumber } from '../utils/formatNumber'
 
-const Navbar = ({ setPage }) => {
+const Navbar = () => {
     const total = 25000
     const token = false
 
@@ -9,7 +9,7 @@ const Navbar = ({ setPage }) => {
             <div className="d-flex align-items-center gap-2">
                 <span className="navbar-brand mb-0 h1">Pizzería Mamma Mía!</span>
 
-                <button className="btn btn-outline-light" onClick={() => setPage('home')}>🍕 Home</button>
+                <button className="btn btn-outline-light">🍕 Home</button>
 
                 {token ? (
                     <>
@@ -18,8 +18,8 @@ const Navbar = ({ setPage }) => {
                     </>
                 ) : (
                     <>
-                        <button className="btn btn-outline-light" onClick={() => setPage('login')}>🔐 Login</button>
-                        <button className="btn btn-outline-light" onClick={() => setPage('register')}>🔐 Register</button>
+                        <button className="btn btn-outline-light">🔐 Login</button>
+                        <button className="btn btn-outline-light">🔐 Register</button>
                     </>
                 )}
             </div>
