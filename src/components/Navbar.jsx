@@ -11,6 +11,8 @@ const Navbar = ({ setPage }) => {
 
                 <button className="btn btn-outline-light" onClick={() => setPage('home')}>🍕 Home</button>
 
+                <button className="btn btn-outline-light" onClick={() => setPage('pizza')}>🍕 Pizza</button>
+
                 {token ? (
                     <>
                         <button className="btn btn-outline-light">🔓 Profile</button>
