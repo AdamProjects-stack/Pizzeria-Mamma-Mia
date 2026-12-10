@@ -1,34 +1,24 @@
+import { Link } from 'react-router-dom'
 import { formatNumber } from '../utils/formatNumber'
 
-const Navbar = ({ setPage }) => {
+const Navbar = () => {
     const total = 25000
-    const token = false
 
     return (
         <nav className="navbar navbar-dark bg-dark px-3">
             <div className="d-flex align-items-center gap-2">
                 <span className="navbar-brand mb-0 h1">Pizzería Mamma Mía!</span>
 
-                <button className="btn btn-outline-light" onClick={() => setPage('home')}>🍕 Home</button>
-
-                <button className="btn btn-outline-light" onClick={() => setPage('pizza')}>🍕 Pizza</button>
-
-                {token ? (
-                    <>
-                        <button className="btn btn-outline-light">🔓 Profile</button>
-                        <button className="btn btn-outline-light">🔒 Logout</button>
-                    </>
-                ) : (
-                    <>
-                        <button className="btn btn-outline-light" onClick={() => setPage('login')}>🔐 Login</button>
-                        <button className="btn btn-outline-light" onClick={() => setPage('register')}>🔐 Register</button>
-                    </>
-                )}
+                <Link to="/" className="btn btn-outline-light">🍕 Home</Link>
+                <Link to="/pizza/p001" className="btn btn-outline-light">🍕 Pizza</Link>
+                <Link to="/profile" className="btn btn-outline-light">🔓 Profile</Link>
+                <Link to="/login" className="btn btn-outline-light">🔐 Login</Link>
+                <Link to="/register" className="btn btn-outline-light">🔐 Register</Link>
             </div>
 
-            <button className="btn btn-outline-info" onClick={() => setPage('cart')}>
+            <Link to="/cart" className="btn btn-outline-info">
                 🛒 Total: ${formatNumber(total)}
-            </button>
+            </Link>
         </nav>
     )
 }
